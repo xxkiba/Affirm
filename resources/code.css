@@ -1,0 +1,26 @@
+:root { --mono:Consolas,"Cascadia Mono","Courier New",monospace }
+.content code { font-family:var(--mono); font-variant-ligatures:none }
+.content :not(pre)>code { padding:2px 5px; background:#1e2c42; border:1px solid #31425b; border-radius:4px; color:#b9dcff; font-size:.95em }
+.editor { margin:15px 0 23px; border:1px solid #393f49; border-radius:9px; overflow:hidden; background:#1e1e1e; box-shadow:0 3px 10px #0002 }
+.editor .tools { display:flex; align-items:center; background:#26272b; border-bottom:1px solid #36383d; color:#ccd0d7; font:13px "Segoe UI",sans-serif }
+.tools strong { display:flex; align-items:center; gap:9px; font-weight:500; padding:9px 15px; background:#1e1e1e; border-top:2px solid #3794ff; border-right:1px solid #37383c }
+.tools i { font:bold 14px var(--mono); color:#e5c365 }
+.tools button { margin:0 8px 0 auto; display:flex; align-items:center; gap:6px; border-radius:4px; padding:4px 8px; color:#c1c6ce }
+.tools button:hover { background:#393c42; color:white }
+.editor pre { background:none; border:none; border-radius:0; margin:0; padding:13px 0; overflow:auto; tab-size:4; scrollbar-color:#515151 #1e1e1e }
+.editor pre code { display:block; min-width:100%; width:max-content; color:#d4d4d4; font:16px/1.55 var(--mono); font-variant-ligatures:none; counter-reset:line }
+.editor .line { padding-right:22px }
+.line:hover { background:#282828 }
+.line:before { counter-increment:line; content:counter(line); display:inline-block; user-select:none; text-align:right; color:#909398; width:2.4em; margin-right:1.2em; font-size:.9em }
+.line:hover:before { color:#eee }
+.line .name { color:#9cdcfe }
+.line .str { color:#ce9178 }
+.line .num { color:#b5cea8 }
+.line .key { color:#569cd6 }
+.line .call { color:#dcdcaa }
+.line .flow { color:#c586c0 }
+.line .type { color:#4ec9b0 }
+.line .note { color:#79a665 }
+@media(max-width:600px) { .editor pre code { font-size:14px }
+.line:before { width:1.7em; margin-right:.8em }
+}

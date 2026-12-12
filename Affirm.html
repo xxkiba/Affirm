@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affirm Interview Questions · Coding</title>
+<link rel="stylesheet" href="resources/styles.css">
+<link rel="stylesheet" href="resources/code.css">
+<link rel="stylesheet" href="resources/bq.css">
+<link rel="stylesheet" href="resources/process.css">
+<script defer src="resources/reports.js"></script>
+<script defer src="resources/bq.js"></script>
+<script defer src="resources/config.js"></script>
+<script defer src="resources/highlight.js"></script>
+<script defer src="resources/reader.js"></script>
+</head>
+<body>
+<header><div class="logo">affirm</div><span>/</span> Interview Prep <button id="open-index">面经索引 · 60</button></header>
+<dialog id="report-index" aria-label="面经索引">
+  <div class="report-tools"><button id="close-index" aria-label="关闭">×</button>
+    <input type="search" id="report-query" aria-label="搜索面经" placeholder="搜索标题、日期或考点">
+    <select id="report-page" aria-label="页码"><option value="0">全部</option><option value="1">第 1 页</option><option value="2">第 2 页</option><option value="3">第 3 页</option></select>
+    <small id="report-total"></small>
+  </div>
+  <h2>一亩三分地 · Affirm 普通面经</h2>
+  <p>2026-12-12 浏览。P2·4 表示当时第 2 页第 4 帖，点击编号打开原帖。日期为发帖日。60 帖中 2 帖由作者明确更正公司，已排除。引用帖不代表新增独立场次。</p>
+  <p>店面、电面指初筛，昂塞和 VO 指现场或虚拟现场面试，老码农通常指 Senior SWE。公司昵称结合正文和作者回复判断。</p>
+  <div id="report-rows"></div>
+</dialog>
+<div class="workspace">
+<nav class="sections" aria-label="面试分类">
+  <button id="nav-toggle" type="button" aria-label="收起导航栏" aria-expanded="true" title="收起导航栏">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16m8-11-3 3 3 3"/></svg>
+  </button>
+  <a href="#1" data-section="coding" aria-current="page" aria-label="Coding" title="Coding">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+    <span>Coding</span>
+  </a>
+  <a href="#system-design" data-section="system-design" aria-label="System Design" title="System Design">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="1.5" y="16" width="7" height="6" rx="1.5"/><rect x="15.5" y="16" width="7" height="6" rx="1.5"/></svg>
+    <span>System Design</span>
+  </a>
+  <a href="#bq" data-section="bq" aria-label="BQ · Behavioral Questions" title="BQ · Behavioral Questions">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2ZM9 18h7l5 3V9M7 7h7m-7 3h4"/></svg>
+    <span>BQ</span>
+  </a>
+  <a href="#interview-process" data-section="interview-process" aria-label="Interview Process" title="Interview Process">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
+    <span>Interview Process</span>
+  </a>
+</nav>
+<main id="coding">
+<aside><div class="top"><h1>Affirm Interview Questions</h1><span class="badge">Coding</span></div>
+<div class="bar"><span id="progress"></span><div class="track"><i id="fill"></i></div><span id="percent"></span></div>
+<div class="controls"><input type="search" id="search" placeholder="Search questions…" aria-label="搜索题目"><select id="filter" aria-label="筛选进度"><option>All progress</option><option>To do</option><option>Completed</option><option>已录入题干</option></select></div>
+<div class="box"><div class="row head"><span></span><button data-sort="0">Title</button><button data-sort="1">Last Reported</button><button data-sort="2">Frequency</button></div><div id="list"></div></div></aside>
+<article><div class="tabs"><button>Description</button><button>Discuss</button><button>Timeline</button><button>Solution</button><button hidden>1Point3Acres</button><label><input type="checkbox" id="mark" aria-label="Mark as done"><span>Done</span></label></div>
+<div class="top"><small id="num"></small><h2 id="title"></h2></div><div id="reader"></div>
+<footer><span id="count"></span><a id="source" target="_blank" rel="noreferrer" hidden>原题 ↗</a><button id="prev">‹ Previous</button><button id="next">Next ›</button></footer></article>
+</main>
+<section class="prep" id="system-design" lang="en" hidden>
+  <div class="bq-page">
+    <h1>System Design</h1>
+    <p class="bq-meta">Affirm · 4 design prompts · 1Point3Acres, pages 1–3</p>
+    <p>Source links use page and row numbers. The outlines and practice questions are study suggestions.</p>
+    <div id="design-list"></div>
+  </div>
+</section>
+<section class="prep" id="bq" lang="en" hidden>
+  <div class="bq-page">
+    <h1>Behavioral Questions</h1>
+    <nav class="bq-switch" aria-label="Interview stage">
+      <a href="#bq" aria-controls="hr-questions">HR BQ</a>
+      <a href="#bq-technical" aria-controls="technical-questions">Technical BQ</a>
+    </nav>
+    <p class="bq-meta">Questions are adapted from interview reports. Expand a question for sources, coaching notes and a practice follow-up.</p>
+    <div id="hr-questions"></div>
+    <div id="technical-questions" hidden></div>
+    <p class="bq-meta">For “How do you…” questions, explain your method first and illustrate it with a brief example. For “Tell me about a time…”, focus on one decision and its outcome.</p>
+  </div>
+</section>
+<section class="prep" id="interview-process" lang="en" hidden>
+  <div class="bq-page">
+    <h1>Interview Process</h1>
+    <div class="appointment">
+      <strong>Up next · Recruiter Screen (HR)</strong>
+      <time datetime="2026-12-15T17:20:00-05:00">Tuesday, December 15, 2026 · 5:20 PM EST</time>
+      <p>Zoom audio only. <strong>Keep your camera off.</strong> Use the Zoom link in your calendar invite.</p>
+      <p>Lachlan Ma · <a href="mailto:lachlan.ma@affirm.com">lachlan.ma@affirm.com</a></p>
+      <a href="#bq">Review recruiter questions →</a>
+    </div>
+    <h2>Interview stages</h2>
+    <ol class="stages">
+      <li aria-current="step">Recruiter Screen <strong>Scheduled</strong></li>
+      <li>Practical Coding <small>60 min</small></li>
+      <li>Engineering Manager <small>30 min</small></li>
+      <li>Virtual Onsite
+        <ul>
+          <li>Practical Coding <small>60 min</small></li>
+          <li>AI-Assisted Coding <small>60 min</small></li>
+          <li>Engineering Manager <small>30 min</small></li>
+        </ul>
+      </li>
+      <li>Hiring Committee assessment <small>Internal review · No interview</small></li>
+      <li>Team Matching</li>
+    </ol>
+    <details>
+      <summary>Recruiter notes and reading</summary>
+      <p>To reschedule, use the calendar link in Lachlan’s previous email.</p>
+      <p>Metaview recording and transcription are optional. Both participants must agree. Metaview does not evaluate candidates. You can <a href="https://my.metaview.app/consent/opt-out?organization=306694681b" target="_blank" rel="noreferrer">opt out</a> or tell your recruiter at any time without affecting your application.</p>
+      <p><a href="https://www.affirm.com/how-it-works/why-affirm" target="_blank" rel="noreferrer">Why Affirm?</a> ·
+      <a href="https://investors.affirm.com/static-files/d076cc4c-b665-4c8d-b611-26a64c05605f" target="_blank" rel="noreferrer">Affirm Fact Sheet</a> ·
+      <a href="https://www.linkedin.com/pulse/how-affirm-makes-remote-work-affirm/" target="_blank" rel="noreferrer">How Affirm Makes Remote Work, Work</a></p>
+    </details>
+  </div>
+</section>
+</div>
+</body>
+</html>

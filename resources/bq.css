@@ -1,0 +1,35 @@
+.prep { min-width:0; height:calc(100dvh - 62px); overflow:auto }
+.bq-page { max-width:960px; margin:auto; padding:32px clamp(16px,4vw,52px); line-height:1.65 }
+.bq-page p { color:#ccd7e7; margin:8px 0 }
+.bq-page .bq-meta { color:var(--muted); font-size:13px }
+.bq-switch { display:flex; gap:6px; margin:18px 0 12px; flex-wrap:wrap }
+.bq-switch a { padding:8px 14px; color:#bdcbe1; text-decoration:none; border:1px solid var(--line); border-radius:8px; font-weight:600 }
+.bq-switch a:hover, .bq-switch a[aria-current] { color:#a2c8ff; background:#172d4e; border-color:#4878af }
+#hr-questions, #technical-questions { margin-bottom:24px }
+.prep h2 { font-size:16px; margin:24px 0 10px; color:#9dc5ff }
+.prep details { margin-bottom:8px; background:#101929; border:1px solid var(--line); border-radius:10px }
+.prep summary { display:flex; align-items:baseline; gap:14px; cursor:pointer; padding:14px 18px; font-size:15px; font-weight:600 }
+.prep summary span { color:var(--blue); font:14px var(--mono) }
+.prep summary::after { content:'+'; margin-left:auto; color:var(--blue) }
+.prep details[open] summary::after { content:'−' }
+.prep details[open], .prep details:hover { border-color:#385984 }
+.prep details p, .prep details small { display:block; margin:0 20px 14px 48px }
+.prep strong { color:#87dccb }
+@media(max-width:940px) { .prep { height:auto } .bq-page { padding-top:18px } }
+#open-index { margin-left:auto; color:#a2c8ff; background:#172d4e; border:1px solid #345078; border-radius:8px; padding:6px 12px; white-space:nowrap }
+#report-index { width:min(850px,96vw); max-height:88dvh; padding:0 22px 20px; background:#101929; border:1px solid #31425b; color:#e3edfc; border-radius:15px; line-height:1.7 }
+#report-index::backdrop { background:#030814ba }
+.report-tools { display:flex; gap:10px; align-items:center; position:sticky; top:0; padding:14px 0; background:#101929; border-bottom:1px solid #34425a }
+#close-index { font-size:24px }
+.report-row { border-top:1px solid #28384d; padding:14px 0; display:grid; grid-template-columns:1fr auto; gap:6px }
+.report-row p { margin:0; grid-column:1/-1; color:#bdcbe1 }
+.report-row small { margin-left:6px }
+.ref { display:inline-block; font:600 12px/1.8 "Segoe UI",sans-serif; padding:1px 8px; border-radius:5px; color:#93e1ce; background:#173838; text-decoration:none; margin:2px 3px 2px 0 }
+.ref:hover { text-decoration:underline }
+@media(max-width:600px) {
+  .report-row { display:block }
+  #report-index { padding-inline:12px }
+  .report-tools { gap:5px }
+  #report-total { white-space:nowrap }
+  #open-index { font-size:12px; padding:5px 7px }
+}

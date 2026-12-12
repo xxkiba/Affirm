@@ -1,0 +1,15 @@
+#interview-process a { color:#a2c8ff; text-underline-offset:3px; overflow-wrap:anywhere }
+.appointment { margin-top:18px; padding:18px 22px; border:1px solid #325574; background:linear-gradient(110deg,#132e40,#121e35); border-radius:12px }
+.appointment time { display:block; font-size:clamp(18px,2vw,24px); font-weight:650; margin:5px 0 }
+.stages { list-style:none; padding:0; counter-reset:stage; margin:16px 0 24px }
+.stages > li { position:relative; padding:0 0 20px 44px; font-weight:600; counter-increment:stage }
+.stages > li::before { content:counter(stage); position:absolute; left:0; top:-2px; width:28px; line-height:28px; text-align:center; background:#1b304f; color:#adcfff; border-radius:50% }
+.stages > li:not(:last-child)::after { content:""; position:absolute; left:13px; width:2px; top:26px; bottom:2px; background:#263e60 }
+.stages > li[aria-current]::before { background:#87dccb; color:#0e1626 }
+.stages ul { padding:0 0 0 18px; margin-top:6px; font-weight:400; color:#ccd7e7; line-height:1.9 }
+.stages small, .stages strong { display:inline-block; margin-left:6px; font-size:13px }
+.stages small { color:var(--muted); font-weight:400 }
+@media(max-width:540px) {
+  .sections a { flex:1; flex-direction:column; gap:3px; padding:4px 0 }
+  .appointment { padding:14px }
+}
