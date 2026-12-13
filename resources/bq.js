@@ -41,7 +41,6 @@ const originalSources = [[2,7,11,14,23],[2,14],[2,7],[2,7],[2,7,11,29],[2,23],[2
 const hrExtras = [
   ['Background and role fit', [14,47], 'Walk me through your recent work and the technologies you use most often.', 'Pick two tools and connect each to a real engineering decision.', 'What trade-off led you to choose one of them?'],
   ['Background and role fit', [14], 'Are you more interested in infrastructure or backend product engineering? Why?', 'Describe the problems you want to own and one example of doing that work.', 'Where have you worked across that boundary?'],
-  ['Background and role fit', [7], 'Why frontend engineering, and how comfortable are you with React?', 'Use a feature you shipped to explain your experience with state, rendering and API integration.', 'How did you verify that the UI behaved correctly?'],
   ['Background and role fit', [7], 'What are your longer-term career goals?', 'Name a capability you want to build and the responsibility it would let you take on.', 'How does this position help you get there?'],
   ['Background and role fit', [47], 'What are your compensation expectations?', 'Clarify the level, location and compensation components before giving a range you would accept.', 'How do you weigh base salary and equity?'],
   ['Leadership and judgment', [14], 'Have you led other engineers? What did you own as the lead?', 'Describe how you divided work, clarified decisions and helped others take ownership.', 'When did you step in to unblock someone?'],
