@@ -6,6 +6,23 @@
 .bq-switch a { padding:8px 14px; color:#bdcbe1; text-decoration:none; border:1px solid var(--line); border-radius:8px; font-weight:600 }
 .bq-switch a:hover, .bq-switch a[aria-current] { color:#a2c8ff; background:#172d4e; border-color:#4878af }
 #hr-questions, #technical-questions { margin-bottom:24px }
+#bq [data-field] { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; font-weight:inherit }
+#bq .bq-saved { font-size:12px }
+#bq .bq-field, #bq .bq-warning { margin:0 18px 14px clamp(16px,5vw,48px) }
+#bq .bq-warning:empty { display:none }
+#bq .bq-field { padding:10px 14px; border-left:3px solid #304766 }
+#bq .bq-field-head { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#bq .bq-field [data-field] { margin-top:6px; color:#d3dff0 }
+#bq .bq-field [data-field]:empty::before { content:'Not added yet'; color:var(--muted); font-style:italic }
+#bq form textarea { margin-bottom:8px }
+#bq .bq-field [role=status] { font-size:12px; margin-top:5px }
+#bq textarea { display:block; width:100%; resize:vertical; background:#090f1c; border:1px solid #354c6b; border-radius:7px; padding:10px; font-family:inherit; font-size:14px; line-height:1.6; color:#edf2fb; margin-top:4px }
+#bq textarea:focus { outline:2px solid var(--blue) }
+#bq button { border-radius:6px; border:1px solid #385984; padding:4px 14px; background:#172d4e; color:#bcd4f7; margin-right:6px }
+#bq button[type=submit], #bq button:hover { color:#091426; background:#94bbff }
+#bq .bq-answer { background:#102a31; border-left:3px solid #64c5b2; padding:10px 14px }
+#bq [role=status] { color:#bcd4f7 }
+#bq [role=status]:empty { display:none }
 .prep h2 { font-size:16px; margin:24px 0 10px; color:#9dc5ff }
 .prep details { margin-bottom:8px; background:#101929; border:1px solid var(--line); border-radius:10px }
 .prep summary { display:flex; align-items:baseline; gap:14px; cursor:pointer; padding:14px 18px; font-size:15px; font-weight:600 }

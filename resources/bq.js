@@ -74,6 +74,116 @@ const hrBank = recruiterQuestions.map((q,i)=>({
 })).concat(expandQuestions(hrExtras));
 const technicalBank = expandQuestions(technicalExtras);
 
+const dirtyBQ = new Set();
+window.addEventListener('beforeunload', event => {
+  if (!dirtyBQ.size) return;
+  event.preventDefault();
+  event.returnValue = true;
+});
+
+const bqFields = [
+  ['answer', 'My answer', 7],
+  ['tip', 'Coaching notes'],
+  ['followUp', 'Practice follow-up'],
+  ['followUpAnswer', 'My follow-up answer', 5]
+];
+
+function setupBQEditor(item, original) {
+  const key = 'affirm-bq-v1:' + original.question;
+  const fields = Object.keys(original);
+  function readRecord() {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (data === null) return {...original};
+    if (data.followUpAnswer === undefined) data.followUpAnswer = '';
+    if (!fields.every(name => typeof data[name] === 'string')) throw new Error();
+    return data;
+  }
+  let saved;
+  try {
+    saved = readRecord();
+  } catch {
+    saved = {...original};
+    item.querySelector('.bq-warning').textContent = 'Could not load edits. Check browser storage before saving.';
+  }
+  function refresh() {
+    for (const name of fields) {
+      const value = item.querySelector('[data-field="'+name+'"]');
+      value.textContent = saved[name];
+    }
+    item.querySelector('.bq-saved').hidden = !fields.some(name => saved[name] !== original[name]);
+  }
+  for (const [name, label, rows] of bqFields) {
+    const block = document.createElement('div');
+    block.className = 'bq-field';
+    if (!rows) {
+      block.innerHTML = `<strong>${label}</strong><div data-field="${name}"></div>`;
+      item.append(block);
+      continue;
+    }
+    block.classList.add('bq-answer');
+    block.innerHTML = `<div class="bq-field-head"><strong>${label}</strong>
+      <button class="bq-edit" type="button" aria-label="Edit ${label}">Edit</button></div>
+      <div data-field="${name}"></div>
+      <form hidden aria-label="${label}">
+        <textarea name="${name}" aria-label="${label}" rows="${rows}"></textarea>
+        <button type="submit" title="Ctrl+S / ⌘S">Save</button>
+        <button type="button">Cancel</button>
+      </form>
+      <div role="status"></div>`;
+    item.append(block);
+    const form = block.querySelector('form');
+    const input = form.querySelector('textarea');
+    const view = block.querySelector('[data-field]');
+    const edit = block.querySelector('.bq-edit');
+    const status = block.querySelector('[role=status]');
+    function closeEditor(message) {
+      dirtyBQ.delete(form);
+      form.hidden = true;
+      edit.hidden = false;
+      view.hidden = false;
+      status.textContent = message;
+      edit.focus();
+    }
+    edit.onclick = () => {
+      input.value = saved[name];
+      status.textContent = '';
+      edit.hidden = true;
+      view.hidden = true;
+      form.hidden = false;
+      input.focus();
+    };
+    input.oninput = () => {
+      if (input.value !== saved[name]) dirtyBQ.add(form);
+      else dirtyBQ.delete(form);
+      status.textContent = dirtyBQ.has(form) ? 'Unsaved changes' : '';
+    };
+    form.querySelector('button[type=button]').onclick = () => closeEditor('');
+    form.onsubmit = event => {
+      event.preventDefault();
+      const value = input.value;
+      try {
+        // Merge only this field with the latest saved record, never with other drafts.
+        const next = {...readRecord(), [name]:value};
+        localStorage.setItem(key, JSON.stringify(next));
+        saved = next;
+      } catch {
+        status.textContent = 'Save failed. Copy your changes before leaving this page.';
+        return;
+      }
+      item.querySelector('.bq-warning').textContent = '';
+      refresh();
+      closeEditor('Saved in this browser');
+    };
+    form.onkeydown = event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    };
+  }
+  refresh();
+}
+
 function buildBQ(id, bank) {
   const bqList = document.getElementById(id);
   document.querySelector('[aria-controls="'+id+'"]').textContent += ' · ' + bank.length;
@@ -84,9 +194,9 @@ function buildBQ(id, bank) {
       bqList.append(heading);
     }
     const item = document.createElement('details');
-    item.innerHTML = `<summary><span>${String(i+1).padStart(2,'0')}</span>${question}</summary>
-      <p>${citations(...refs)}</p>
-      <p>${tip}</p><p><strong>Practice follow-up</strong> · ${followUp}</p>`;
+    item.innerHTML = `<summary><span>${String(i+1).padStart(2,'0')}</span><b data-field="question"></b><strong class="bq-saved" hidden>Saved</strong></summary>
+      <p>${citations(...refs)}</p><div class="bq-warning" role="alert"></div>`;
+    setupBQEditor(item, {question, tip, followUp, answer:'', followUpAnswer:''});
     bqList.append(item);
   });
 }
