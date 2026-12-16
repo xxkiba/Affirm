@@ -50,8 +50,18 @@ const hrExtras = [
 const technicalExtras = [
   ['Project deep dive', [3,7,11,29], 'What was the most technically challenging project you worked on?', 'Draw the critical path. Identify the hardest constraint, your implementation choice and what went wrong.', 'What alternative did you reject and why?'],
   ['Project deep dive', [30,35,49], 'Which project are you most proud of, and why?', 'Explain why the result mattered to you and what you personally contributed.', 'What would a teammate say you added?'],
-  ['Project deep dive', [33], 'Which project had the greatest impact? What was your role?', 'Compare the baseline with the outcome. Separate your decisions from the team’s delivery.', 'How did you measure the impact?'],
-  ['Project deep dive', [3], 'What role did TiDB play in your system?', 'This question was specific to one candidate’s stack. Prepare the equivalent for your own database.', 'Which workload justified that choice?'],
+  ['Project deep dive', [33], 'Which project had the greatest impact? What was your role?', 'Compare the baseline with the outcome. Separate your decisions from the team’s delivery.', 'How did you measure the impact?', {
+    answer: `I'd say the training data pipeline I led at Tencent had the greatest impact. When we moved from ad recommendations to 3D generative AI, we knew how to train models, but we had no reliable way to produce the images our new model needed. For every object, we needed a set of images showing it from different angles.
+
+I took ownership of that pipeline and led a small team. I worked with game teams to get access to high-quality 3D assets and built a custom renderer. We also added checks for problems that were easy to miss by eye, like holes in a model's surface or disconnected pieces of geometry.
+
+That changed how the training team could work. They could tell us what data they needed for their next experiment, and we could produce it even on short notice. For example, when they needed a batch by the next morning, I coordinated with the team to pause lower-priority experiments and free up GPUs for rendering.
+
+Our data helped the broader team achieve state-of-the-art results at the time. My contribution was making sure the researchers could get the data they needed to keep testing new ideas.`,
+    followUpAnswer: `I looked at two things. First, could we get usable data to the researchers in time for their next training run? The overnight requests were a good test of that. We could shift GPU capacity and deliver a batch by the next day.
+
+Second, did the data help the model improve? One example was when an intern I mentored optimized our rendering algorithm. The training team saw better results with the images we generated after that change. The final model performance was a team effort, so I'd be careful about attributing the entire improvement to the pipeline.`
+  }],
   ['Project deep dive', [3], 'Your project used several databases and data sources. What did each one do?', 'Follow one request through the system. Identify who owns each record and which stores are derived.', 'What happens if two sources disagree?'],
   ['Project deep dive', [7,15,19,23,29], 'Can you walk me through the implementation of a recent project?', 'Choose a component you personally built. Be ready to discuss the interface, tests and a failure mode.', 'Which implementation detail was hardest to get right?'],
   ['Project deep dive', [36], 'Tell me about a time something unexpected happened during a project.', 'Identify the assumption that failed, how you noticed and what you changed.', 'How did you communicate the change in plan?'],
@@ -66,7 +76,7 @@ const technicalExtras = [
   ['Team and product fit', [29], 'How would you explain the product to a new user?', 'The report mentions product understanding in a PM round. This is a practice prompt based on that topic.', 'Where might a first-time user hesitate?']
 ];
 function expandQuestions(rows) {
-  return rows.map(([group,refs,question,tip,followUp])=>({group,refs,question,tip,followUp}));
+  return rows.map(([group,refs,question,tip,followUp,answers])=>({group,refs,question,tip,followUp,answers}));
 }
 const hrBank = recruiterQuestions.map((q,i)=>({
   group:'Recruiter screen · Six questions from P1·2', ...q, refs:originalSources[i]
@@ -95,6 +105,11 @@ function setupBQEditor(item, original) {
     if (data === null) return {...original};
     if (data.followUpAnswer === undefined) data.followUpAnswer = '';
     if (!fields.every(name => typeof data[name] === 'string')) throw new Error();
+    // Preserve intentional clears after the first save with prefilled answers.
+    if (original.answer && !data.defaultsApplied) {
+      data.answer ||= original.answer;
+      data.followUpAnswer ||= original.followUpAnswer;
+    }
     return data;
   }
   let saved;
@@ -163,6 +178,7 @@ function setupBQEditor(item, original) {
       try {
         // Merge only this field with the latest saved record, never with other drafts.
         const next = {...readRecord(), [name]:value};
+        if (original.answer) next.defaultsApplied = true;
         localStorage.setItem(key, JSON.stringify(next));
         saved = next;
       } catch {
@@ -186,7 +202,7 @@ function setupBQEditor(item, original) {
 function buildBQ(id, bank) {
   const bqList = document.getElementById(id);
   document.querySelector('[aria-controls="'+id+'"]').textContent += ' · ' + bank.length;
-  bank.forEach(({group, question, tip, followUp, refs}, i) => {
+  bank.forEach(({group, question, tip, followUp, refs, answers}, i) => {
     if (group !== bank[i - 1]?.group) {
       const heading = document.createElement('h2');
       heading.textContent = group;
@@ -195,7 +211,7 @@ function buildBQ(id, bank) {
     const item = document.createElement('details');
     item.innerHTML = `<summary><span>${String(i+1).padStart(2,'0')}</span><b data-field="question"></b><strong class="bq-saved" hidden>Saved</strong></summary>
       <p>${citations(...refs)}</p><div class="bq-warning" role="alert"></div>`;
-    setupBQEditor(item, {question, tip, followUp, answer:'', followUpAnswer:''});
+    setupBQEditor(item, {question, tip, followUp, answer:'', followUpAnswer:'', ...answers});
     bqList.append(item);
   });
 }
